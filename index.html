@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard UI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <div class="search-header">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search dashboard..." autocomplete="off">
+                <button class="search-close" id="searchClose" aria-label="Close search">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="search-results" id="searchResults">
+                <div class="search-empty">Start typing to search...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay"></div>
+    
+    <!-- Mobile Dropdown Menu -->
+    <div class="mobile-dropdown-menu">
+        <ul>
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#analytics">Analytics</a></li>
+            <li><a href="#reports">Reports</a></li>
+            <li><a href="#insights">Insights</a></li>
+        </ul>
+    </div>
+
+    <!-- Loading Skeleton -->
+    <div class="loading-skeleton" id="loadingSkeleton">
+        <div class="skeleton-nav"></div>
+        <div class="skeleton-content">
+            <div class="skeleton-header">
+                <div class="skeleton-title"></div>
+                <div class="skeleton-subtitle"></div>
+            </div>
+            <div class="skeleton-cards">
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+                <div class="skeleton-card"></div>
+            </div>
+        </div>
+    </div>
+    <!-- Top Navigation Bar -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="8" fill="#4F46E5"/>
+                    <path d="M16 8L24 16L16 24L8 16L16 8Z" fill="white"/>
+                </svg>
+                <span>Dashboard</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#analytics">Analytics</a></li>
+                <li><a href="#reports">Reports</a></li>
+                <li><a href="#insights">Insights</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="search-btn" id="searchBtn" aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM18 18l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+                        <path d="M10 1v2M10 17v2M19 10h-2M3 10H1M16.5 3.5l-1.4 1.4M4.9 15.1l-1.4 1.4M16.5 16.5l-1.4-1.4M4.9 4.9L3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M17 10.5A7 7 0 1 1 9.5 3a5.5 5.5 0 0 0 7.5 7.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Home Section -->
+            <section id="home" class="content-section-page">
+                <div class="content-header">
+                    <h1>Dashboard Overview</h1>
+                    <p>Welcome back! Here's what's happening with your business today.</p>
+                </div>
+
+                <!-- Data Cards Grid -->
+                <div class="cards-grid">
+                <!-- Card 1: Total Users -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Total Users</h3>
+                        <span class="card-icon">👥</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-value">24,583</div>
+                        <div class="card-change positive">
+                            <span>↑ 12.5%</span>
+                            <span class="change-label">vs last month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Revenue -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Revenue</h3>
+                        <span class="card-icon">💰</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-value">$89,432</div>
+                        <div class="card-change positive">
+                            <span>↑ 8.3%</span>
+                            <span class="change-label">vs last month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Orders -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Orders</h3>
+                        <span class="card-icon">📦</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-value">1,847</div>
+                        <div class="card-change negative">
+                            <span>↓ 3.2%</span>
+                            <span class="change-label">vs last month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Conversion Rate -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Conversion Rate</h3>
+                        <span class="card-icon">📈</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-value">3.24%</div>
+                        <div class="card-change positive">
+                            <span>↑ 1.8%</span>
+                            <span class="change-label">vs last month</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                <!-- Additional Content Section -->
+                <div class="content-section">
+                    <div class="section-card">
+                        <h2>Recent Activity</h2>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon">✅</div>
+                                <div class="activity-content">
+                                    <p class="activity-title">New order received</p>
+                                    <p class="activity-time">2 minutes ago</p>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">👤</div>
+                                <div class="activity-content">
+                                    <p class="activity-title">New user registered</p>
+                                    <p class="activity-time">15 minutes ago</p>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">💳</div>
+                                <div class="activity-content">
+                                    <p class="activity-title">Payment processed</p>
+                                    <p class="activity-time">1 hour ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="content-section-page">
+                <div class="content-header">
+                    <h1>Analytics</h1>
+                    <p>Detailed analytics and performance metrics for your business.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Page Views</h3>
+                            <span class="card-icon">👁️</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-value">156,892</div>
+                            <div class="card-change positive">
+                                <span>↑ 15.3%</span>
+                                <span class="change-label">vs last week</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Bounce Rate</h3>
+                            <span class="card-icon">📉</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-value">42.3%</div>
+                            <div class="card-change negative">
+                                <span>↑ 2.1%</span>
+                                <span class="change-label">vs last week</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Avg. Session</h3>
+                            <span class="card-icon">⏱️</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-value">4m 32s</div>
+                            <div class="card-change positive">
+                                <span>↑ 8.7%</span>
+                                <span class="change-label">vs last week</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Traffic Sources</h3>
+                            <span class="card-icon">🌐</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-value">12 Sources</div>
+                            <div class="card-change positive">
+                                <span>↑ 3 new</span>
+                                <span class="change-label">this month</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="section-card">
+                        <h2>Traffic Overview</h2>
+                        <p style="color: var(--text-secondary); margin-top: 1rem;">Your website traffic has been steadily increasing over the past month. The majority of visitors are coming from organic search and social media channels.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="content-section-page">
+                <div class="content-header">
+                    <h1>Reports</h1>
+                    <p>Comprehensive reports and insights for your business operations.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Sales Report</h3>
+                            <span class="card-icon">📊</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-value">$234,567</div>
+                            <div class="card-change positive">
+                                <span>↑ 18.2%</span>
+                                <span class="change-label">this quarter</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Customer Report</h3>
+                            <span class="card-icon">👥</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-value">8,432</div>
+                            <div class="card-change positive">
+                                <span>↑ 12.8%</span>
+                                <span class="change-label">new customers</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Inventory Report</h3>
+                            <span class="card-icon">📦</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-value">1,234</div>
+                            <div class="card-change negative">
+                                <span>↓ 5.3%</span>
+                                <span class="change-label">items in stock</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Financial Report</h3>
+                            <span class="card-icon">💵</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-value">$89,234</div>
+                            <div class="card-change positive">
+                                <span>↑ 22.4%</span>
+                                <span class="change-label">net profit</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="section-card">
+                        <h2>Monthly Summary</h2>
+                        <p style="color: var(--text-secondary); margin-top: 1rem;">This month has shown strong performance across all key metrics. Sales are up significantly, and customer acquisition continues to grow steadily.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Insights Section -->
+            <section id="insights" class="content-section-page">
+                <div class="content-header">
+                    <h1>Business Insights</h1>
+                    <p>AI-powered insights and recommendations for your business growth.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Growth Rate</h3>
+                            <span class="card-icon">🚀</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-value">+24.5%</div>
+                            <div class="card-change positive">
+                                <span>↑ Strong</span>
+                                <span class="change-label">year over year</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Market Share</h3>
+                            <span class="card-icon">📊</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-value">18.3%</div>
+                            <div class="card-change positive">
+                                <span>↑ 2.4%</span>
+                                <span class="change-label">vs competitors</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Customer Retention</h3>
+                            <span class="card-icon">🎯</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-value">92.7%</div>
+                            <div class="card-change positive">
+                                <span>↑ 5.2%</span>
+                                <span class="change-label">this quarter</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>ROI</h3>
+                            <span class="card-icon">💎</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-value">3.8x</div>
+                            <div class="card-change positive">
+                                <span>↑ Excellent</span>
+                                <span class="change-label">return on investment</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="section-card">
+                        <h2>Key Insights & Recommendations</h2>
+                        <div class="insights-list">
+                            <div class="insight-item">
+                                <div class="insight-icon success">✓</div>
+                                <div class="insight-content">
+                                    <h3>Strong Performance</h3>
+                                    <p>Your customer acquisition cost has decreased by 15% while conversion rates improved. Continue current marketing strategies.</p>
+                                </div>
+                            </div>
+                            <div class="insight-item">
+                                <div class="insight-icon warning">⚠</div>
+                                <div class="insight-content">
+                                    <h3>Attention Needed</h3>
+                                    <p>Mobile traffic increased 40% but mobile conversion is 12% lower than desktop. Consider optimizing mobile checkout experience.</p>
+                                </div>
+                            </div>
+                            <div class="insight-item">
+                                <div class="insight-icon info">💡</div>
+                                <div class="insight-content">
+                                    <h3>Growth Opportunity</h3>
+                                    <p>Peak sales occur between 2-4 PM. Consider running targeted promotions during these hours to maximize revenue.</p>
+                                </div>
+                            </div>
+                            <div class="insight-item">
+                                <div class="insight-icon success">✓</div>
+                                <div class="insight-content">
+                                    <h3>Customer Satisfaction</h3>
+                                    <p>Net Promoter Score increased to 72, indicating strong customer loyalty. Leverage this for referral programs.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JavaScript for Interactive Features -->
+    <script>
+        // Loading Skeleton
+        window.addEventListener('load', () => {
+            const skeleton = document.getElementById('loadingSkeleton');
+            setTimeout(() => {
+                skeleton.style.opacity = '0';
+                setTimeout(() => {
+                    skeleton.style.display = 'none';
+                }, 300);
+            }, 1000); // Show skeleton for 1 second
+        });
+
+        // Dark Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', currentTheme);
+        
+        themeToggle.addEventListener('click', () => {
+            const theme = html.getAttribute('data-theme');
+            const newTheme = theme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        });
+
+        // Search Functionality
+        const searchBtn = document.getElementById('searchBtn');
+        const searchOverlay = document.getElementById('searchOverlay');
+        const searchClose = document.getElementById('searchClose');
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+
+        // Searchable content
+        const searchableContent = [
+            { title: 'Total Users', content: '24,583 users', section: 'home' },
+            { title: 'Revenue', content: '$89,432', section: 'home' },
+            { title: 'Orders', content: '1,847 orders', section: 'home' },
+            { title: 'Conversion Rate', content: '3.24%', section: 'home' },
+            { title: 'Page Views', content: '156,892 views', section: 'analytics' },
+            { title: 'Bounce Rate', content: '42.3%', section: 'analytics' },
+            { title: 'Average Session', content: '4m 32s', section: 'analytics' },
+            { title: 'Traffic Sources', content: '12 sources', section: 'analytics' },
+            { title: 'Sales Report', content: '$234,567', section: 'reports' },
+            { title: 'Customer Report', content: '8,432 customers', section: 'reports' },
+            { title: 'Inventory Report', content: '1,234 items', section: 'reports' },
+            { title: 'Financial Report', content: '$89,234 profit', section: 'reports' },
+            { title: 'Growth Rate', content: '+24.5%', section: 'insights' },
+            { title: 'Market Share', content: '18.3%', section: 'insights' },
+            { title: 'Customer Retention', content: '92.7%', section: 'insights' },
+            { title: 'ROI', content: '3.8x return', section: 'insights' }
+        ];
+
+        searchBtn.addEventListener('click', () => {
+            searchOverlay.classList.add('active');
+            searchInput.focus();
+        });
+
+        searchClose.addEventListener('click', () => {
+            searchOverlay.classList.remove('active');
+            searchInput.value = '';
+            searchResults.innerHTML = '<div class="search-empty">Start typing to search...</div>';
+        });
+
+        // Close search on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && searchOverlay.classList.contains('active')) {
+                searchClose.click();
+            }
+        });
+
+        // Search input handler
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            
+            if (query === '') {
+                searchResults.innerHTML = '<div class="search-empty">Start typing to search...</div>';
+                return;
+            }
+
+            const results = searchableContent.filter(item =>
+                item.title.toLowerCase().includes(query) ||
+                item.content.toLowerCase().includes(query)
+            );
+
+            if (results.length === 0) {
+                searchResults.innerHTML = '<div class="search-empty">No results found</div>';
+                return;
+            }
+
+            searchResults.innerHTML = results.map(item => `
+                <div class="search-result-item" onclick="navigateToSection('${item.section}')">
+                    <div class="search-result-title">${item.title}</div>
+                    <div class="search-result-content">${item.content}</div>
+                    <div class="search-result-section">in ${item.section}</div>
+                </div>
+            `).join('');
+        });
+
+        // Navigate to section from search
+        window.navigateToSection = function(section) {
+            searchClose.click();
+            const element = document.getElementById(section);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        };
+
+        // Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const mobileDropdown = document.querySelector('.mobile-dropdown-menu');
+        const mobileOverlay = document.querySelector('.mobile-menu-overlay');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileDropdown.classList.toggle('active');
+            mobileOverlay.classList.toggle('active');
+            document.body.style.overflow = mobileDropdown.classList.contains('active') ? 'hidden' : '';
+        });
+
+        mobileOverlay.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            mobileDropdown.classList.remove('active');
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = mobileDropdown.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileDropdown.classList.remove('active');
+                mobileOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Smooth Scroll Navigation with Active Link Highlighting
+        const navLinks = document.querySelectorAll('.nav-menu a, .mobile-dropdown-menu a');
+        const sections = document.querySelectorAll('.content-section-page');
+
+        // Update active link on scroll
+        function updateActiveLink() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveLink);
+
+        // Smooth scroll on link click
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const targetId = href.substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Sidebar resize functionality removed
+    </script>
+</body>
+</html>
